@@ -9,31 +9,31 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ChannelsRouteRouteImport } from './routes/channels/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ChannelsAtmeRouteImport } from './routes/channels/@me'
+import { Route as ChannelsRouteRouteImport } from './routes/channels/route'
 import { Route as ChannelsServerIdRouteRouteImport } from './routes/channels/$serverId/route'
+import { Route as ChannelsAtmeRouteImport } from './routes/channels/@me'
 import { Route as ChannelsServerIdIndexRouteImport } from './routes/channels/$serverId/index'
 import { Route as ChannelsServerIdChannelIdRouteImport } from './routes/channels/$serverId/$channelId'
 
-const ChannelsRouteRoute = ChannelsRouteRouteImport.update({
-  id: '/channels',
-  path: '/channels',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChannelsAtmeRoute = ChannelsAtmeRouteImport.update({
-  id: '/@me',
-  path: '/@me',
-  getParentRoute: () => ChannelsRouteRoute,
+const ChannelsRouteRoute = ChannelsRouteRouteImport.update({
+  id: '/channels',
+  path: '/channels',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ChannelsServerIdRouteRoute = ChannelsServerIdRouteRouteImport.update({
   id: '/$serverId',
   path: '/$serverId',
+  getParentRoute: () => ChannelsRouteRoute,
+} as any)
+const ChannelsAtmeRoute = ChannelsAtmeRouteImport.update({
+  id: '/@me',
+  path: '/@me',
   getParentRoute: () => ChannelsRouteRoute,
 } as any)
 const ChannelsServerIdIndexRoute = ChannelsServerIdIndexRouteImport.update({
@@ -105,13 +105,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/channels': {
-      id: '/channels'
-      path: '/channels'
-      fullPath: '/channels'
-      preLoaderRoute: typeof ChannelsRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -119,18 +112,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/channels/@me': {
-      id: '/channels/@me'
-      path: '/@me'
-      fullPath: '/channels/@me'
-      preLoaderRoute: typeof ChannelsAtmeRouteImport
-      parentRoute: typeof ChannelsRouteRoute
+    '/channels': {
+      id: '/channels'
+      path: '/channels'
+      fullPath: '/channels'
+      preLoaderRoute: typeof ChannelsRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/channels/$serverId': {
       id: '/channels/$serverId'
       path: '/$serverId'
       fullPath: '/channels/$serverId'
       preLoaderRoute: typeof ChannelsServerIdRouteRouteImport
+      parentRoute: typeof ChannelsRouteRoute
+    }
+    '/channels/@me': {
+      id: '/channels/@me'
+      path: '/@me'
+      fullPath: '/channels/@me'
+      preLoaderRoute: typeof ChannelsAtmeRouteImport
       parentRoute: typeof ChannelsRouteRoute
     }
     '/channels/$serverId/': {
